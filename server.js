@@ -152,12 +152,16 @@ app.post("/api/intake", upload.any(), async (req, res) => {
   }
 });
 
+app.get("/api/service-request-test", (req, res) => {
+  res.json({ ok: true, route: "service request backend is live" });
+});
+
 app.post("/api/service-request", upload.any(), async (req, res) => {
   try {
-    const body = req.body;
-
     console.log("SERVICE REQUEST ROUTE HIT");
-    console.log("FORM BODY:", body);
+    console.log("SERVICE BODY:", req.body);
+
+    const body = req.body;
 
     const geocodedServiceAddress = await geocodeAddress(body.serviceAddress);
 
