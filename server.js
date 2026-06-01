@@ -129,13 +129,7 @@ app.post("/api/intake", upload.any(), async (req, res) => {
         ? { labels: [body.budgetRange] }
         : undefined,
       dropdown_mm3cb0aa: body.source ? { labels: [body.source] } : undefined,
-      long_text_mm3qeyfs: `
-      Project Address:
-      ${body.projectAddress || ""}
-      
-      Additional Notes:
-      ${body.additionalNotes || ""}
-      `,
+      long_text_mm3qeyfs: body.additionalNotes || "",
       color_mm3c515n: { label: "New" },
       color_mm3cm28a: { label: "Unrouted" },
     };
@@ -162,12 +156,15 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
   try {
     const body = req.body;
 
-    const serviceAddress = [body.street, body.city, body.state, body.zip]
-      .filter(Boolean)
-      .join(", ");
+    console.log("SERVICE REQUEST ROUTE HIT");
+    console.log("FORM BODY:", body);
+
+    const geocodedServiceAddress = await geocodeAddress(body.serviceAddress);
+
+    console.log("GEOCODED SERVICE ADDRESS:", geocodedServiceAddress);
 
     const itemName = `${body.fullName || "Service Request"} - ${
-      serviceAddress || "Website Service Request"
+      body.serviceAddress || "Website Service Request"
     }`;
 
     const columnValues = {
@@ -181,9 +178,7 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
         email: body.email || "",
         text: body.email || "",
       },
-      location_mm3cb78j: {
-        address: serviceAddress,
-      },
+      location_mm3cb78j: geocodedServiceAddress || undefined,
       text_mm3cr07q: body.jobName || "",
       long_text_mm3cyw3d: body.description || "",
       color_mm3q67tk: body.urgency

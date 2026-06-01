@@ -117,10 +117,14 @@
             <label
               >Email Address *<input name="email" type="email" required
             /></label>
-            <label>Street Address *<input name="street" required /></label>
-            <label>City *<input name="city" required /></label>
-            <label>State *<input name="state" required /></label>
-            <label>Zip *<input name="zip" required /></label>
+            <label class="form-full-width">
+              Service Address *
+              <input
+                name="serviceAddress"
+                placeholder="Street address, city, state, ZIP"
+                required
+              />
+            </label>
             <label
               >Level of Urgency *<select name="urgency" required>
                 <option value="">Select one</option>
