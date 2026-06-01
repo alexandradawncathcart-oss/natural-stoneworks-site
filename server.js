@@ -53,13 +53,45 @@ async function createMondayItem({ boardId, groupId, itemName, columnValues }) {
 
 app.use(express.static("."));
 
+async function geocodeAddress(address) {
+  if (!address) return null;
+
+  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(
+    address
+  )}`;
+
+  const response = await fetch(url, {
+    headers: {
+      "User-Agent":
+        "NaturalStoneworksWebsite/1.0 contact@naturalstoneworks.com",
+    },
+  });
+
+  const data = await response.json();
+
+  if (!data || !data.length) return null;
+
+  return {
+    lat: data[0].lat,
+    lng: data[0].lon,
+    address,
+  };
+}
+
 app.post("/api/intake", upload.any(), async (req, res) => {
   try {
     const body = req.body;
 
+    console.log("INTAKE ROUTE HIT");
+    console.log("FORM BODY:", body);
+
     const itemName = `${body.fullName || "New Lead"} - ${
       body.projectAddress || "Website Intake"
     }`;
+
+    const geocodedProjectAddress = await geocodeAddress(body.projectAddress);
+
+    console.log("GEOCODED ADDRESS:", geocodedProjectAddress);
 
     const columnValues = {
       dropdown_mm3cyspj: { labels: [body.submittingAs] },
@@ -72,6 +104,8 @@ app.post("/api/intake", upload.any(), async (req, res) => {
         email: body.email || "",
         text: body.email || "",
       },
+      location_mm3cpyfb: geocodedProjectAddress || undefined,
+
       dropdown_mm3ccay9: body.projectStage
         ? { labels: [body.projectStage] }
         : undefined,
