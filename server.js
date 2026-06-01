@@ -1,0 +1,179 @@
+require("dotenv").config();
+console.log("SERVER STARTED");
+console.log("TOKEN EXISTS:", !!process.env.MONDAY_API_TOKEN);
+const express = require("express");
+const multer = require("multer");
+
+const app = express();
+const upload = multer();
+
+const MONDAY_API_URL = "https://api.monday.com/v2";
+
+async function mondayRequest(query, variables) {
+  const response = await fetch(MONDAY_API_URL, {
+    method: "POST",
+    headers: {
+      Authorization: process.env.MONDAY_API_TOKEN,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.errors) {
+    console.error("Monday API error:", JSON.stringify(data, null, 2));
+    throw new Error("Monday API request failed");
+  }
+
+  return data;
+}
+
+async function createMondayItem({ boardId, groupId, itemName, columnValues }) {
+  const query = `
+    mutation CreateItem($boardId: ID!, $groupId: String!, $itemName: String!, $columnValues: JSON!) {
+      create_item(
+        board_id: $boardId,
+        group_id: $groupId,
+        item_name: $itemName,
+        column_values: $columnValues
+      ) {
+        id
+      }
+    }
+  `;
+
+  return mondayRequest(query, {
+    boardId,
+    groupId,
+    itemName,
+    columnValues: JSON.stringify(columnValues),
+  });
+}
+
+app.use(express.static("."));
+
+app.post("/api/intake", upload.any(), async (req, res) => {
+  try {
+    const body = req.body;
+
+    const itemName = `${body.fullName || "New Lead"} - ${
+      body.projectAddress || "Website Intake"
+    }`;
+
+    const columnValues = {
+      dropdown_mm3cyspj: { labels: [body.submittingAs] },
+      text_mm3ce1w6: body.companyName || "",
+      phone_mm3c4r69: {
+        phone: body.phone || "",
+        countryShortName: "US",
+      },
+      email_mm3ctdg1: {
+        email: body.email || "",
+        text: body.email || "",
+      },
+      location_mm3cpyfb: {
+        address: body.projectAddress || "",
+      },
+      dropdown_mm3ccay9: body.projectStage
+        ? { labels: [body.projectStage] }
+        : undefined,
+      dropdown_mm3qe018: body.floorLevel
+        ? { labels: [body.floorLevel] }
+        : undefined,
+      long_text_mm3cgp1j: body.accessNotes || "",
+      long_text_mm3cs195: body.scopeAndQuantities || "",
+      long_text_mm3cv4hm: body.materialPreferences || "",
+      date_mm3ca112: body.targetInstallDate
+        ? { date: body.targetInstallDate }
+        : undefined,
+      dropdown_mm3qmrgm: body.dateFlexibility
+        ? { labels: [body.dateFlexibility] }
+        : undefined,
+      dropdown_mm3ck8q7: body.budgetRange
+        ? { labels: [body.budgetRange] }
+        : undefined,
+      dropdown_mm3cb0aa: body.source ? { labels: [body.source] } : undefined,
+      long_text_mm3qeyfs: body.additionalNotes || "",
+      color_mm3c515n: { label: "New" },
+      color_mm3cm28a: { label: "Unrouted" },
+    };
+
+    Object.keys(columnValues).forEach((key) => {
+      if (columnValues[key] === undefined) delete columnValues[key];
+    });
+
+    const result = await createMondayItem({
+      boardId: "18413365631",
+      groupId: "group_mm3cts0k",
+      itemName,
+      columnValues,
+    });
+
+    res.json({ success: true, mondayItemId: result.data.create_item.id });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, error: "Intake submission failed" });
+  }
+});
+
+app.post("/api/service-request", upload.any(), async (req, res) => {
+  try {
+    const body = req.body;
+
+    const serviceAddress = [body.street, body.city, body.state, body.zip]
+      .filter(Boolean)
+      .join(", ");
+
+    const itemName = `${body.fullName || "Service Request"} - ${
+      serviceAddress || "Website Service Request"
+    }`;
+
+    const columnValues = {
+      dropdown_mm3cxsbq: { labels: [body.customerType] },
+      text_mm3ca4mh: body.fullName || "",
+      phone_mm3csrxc: {
+        phone: body.phone || "",
+        countryShortName: "US",
+      },
+      email_mm3ck0yg: {
+        email: body.email || "",
+        text: body.email || "",
+      },
+      location_mm3cb78j: {
+        address: serviceAddress,
+      },
+      text_mm3cr07q: body.jobName || "",
+      long_text_mm3cyw3d: body.description || "",
+      color_mm3q67tk: body.urgency
+        ? { label: body.urgency.split("—")[0].trim() }
+        : undefined,
+      color_mm3cfb3n: { label: "New" },
+    };
+
+    Object.keys(columnValues).forEach((key) => {
+      if (columnValues[key] === undefined) delete columnValues[key];
+    });
+
+    const result = await createMondayItem({
+      boardId: "18413370235",
+      groupId: "group_mm3cs1vf",
+      itemName,
+      columnValues,
+    });
+
+    res.json({ success: true, mondayItemId: result.data.create_item.id });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      success: false,
+      error: "Service request submission failed",
+    });
+  }
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Natural Stoneworks site running on port ${PORT}`);
+});
