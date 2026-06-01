@@ -72,9 +72,6 @@ app.post("/api/intake", upload.any(), async (req, res) => {
         email: body.email || "",
         text: body.email || "",
       },
-      location_mm3cpyfb: {
-        address: body.projectAddress || "",
-      },
       dropdown_mm3ccay9: body.projectStage
         ? { labels: [body.projectStage] }
         : undefined,
@@ -94,7 +91,13 @@ app.post("/api/intake", upload.any(), async (req, res) => {
         ? { labels: [body.budgetRange] }
         : undefined,
       dropdown_mm3cb0aa: body.source ? { labels: [body.source] } : undefined,
-      long_text_mm3qeyfs: body.additionalNotes || "",
+      long_text_mm3qeyfs: `
+      Project Address:
+      ${body.projectAddress || ""}
+      
+      Additional Notes:
+      ${body.additionalNotes || ""}
+      `,
       color_mm3c515n: { label: "New" },
       color_mm3cm28a: { label: "Unrouted" },
     };
@@ -172,7 +175,7 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
   console.log(`Natural Stoneworks site running on port ${PORT}`);
