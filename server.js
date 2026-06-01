@@ -1,11 +1,15 @@
 require("dotenv").config();
-console.log("SERVER STARTED");
-console.log("TOKEN EXISTS:", !!process.env.MONDAY_API_TOKEN);
+
 const express = require("express");
 const multer = require("multer");
 
 const app = express();
 const upload = multer();
+
+console.log("SERVER STARTED");
+console.log("TOKEN EXISTS:", !!process.env.MONDAY_API_TOKEN);
+
+app.use(express.static("."));
 
 const MONDAY_API_URL = "https://api.monday.com/v2";
 
@@ -209,7 +213,7 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Natural Stoneworks site running on port ${PORT}`);
