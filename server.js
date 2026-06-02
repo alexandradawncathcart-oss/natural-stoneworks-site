@@ -55,6 +55,43 @@ async function createMondayItem({ boardId, groupId, itemName, columnValues }) {
   });
 }
 
+async function uploadFileToMonday({ itemId, columnId, file }) {
+  const query = `
+    mutation AddFile($file: File!) {
+      add_file_to_column(
+        item_id: ${itemId},
+        column_id: "${columnId}",
+        file: $file
+      ) {
+        id
+      }
+    }
+  `;
+
+  const formData = new FormData();
+  formData.append("query", query);
+
+  const blob = new Blob([file.buffer], { type: file.mimetype });
+  formData.append("variables[file]", blob, file.originalname);
+
+  const response = await fetch("https://api.monday.com/v2/file", {
+    method: "POST",
+    headers: {
+      Authorization: process.env.MONDAY_API_TOKEN,
+    },
+    body: formData,
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.errors) {
+    console.error("Monday file upload error:", JSON.stringify(data, null, 2));
+    throw new Error("Monday file upload failed");
+  }
+
+  return data;
+}
+
 app.use(express.static("."));
 
 async function geocodeAddress(address) {
