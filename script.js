@@ -62,20 +62,22 @@ const customerTypeSelect = document.querySelector(
 );
 
 function setupSubmitterConditionalFields({
+  formId,
   selectId,
   homeownerSelector,
   businessSelector,
-  fullNameId,
   jobNameId,
   companyNameId,
 }) {
+  const form = document.getElementById(formId);
   const select = document.getElementById(selectId);
-  if (!select) return;
 
-  const homeownerFields = document.querySelectorAll(homeownerSelector);
-  const businessFields = document.querySelectorAll(businessSelector);
+  if (!form || !select) return;
 
-  const fullNameInput = document.getElementById(fullNameId);
+  const homeownerFields = form.querySelectorAll(homeownerSelector);
+  const businessFields = form.querySelectorAll(businessSelector);
+  const fullNameInputs = form.querySelectorAll('input[name="fullName"]');
+
   const jobNameInput = document.getElementById(jobNameId);
   const companyNameInput = document.getElementById(companyNameId);
 
@@ -92,10 +94,11 @@ function setupSubmitterConditionalFields({
       field.style.display = isBusiness ? "block" : "none";
     });
 
-    if (fullNameInput) {
-      fullNameInput.required = isHomeowner;
-      if (!isHomeowner) fullNameInput.value = "";
-    }
+    fullNameInputs.forEach((input) => {
+      const isVisible = input.closest("label").style.display !== "none";
+      input.required = isVisible;
+      if (!isVisible) input.value = "";
+    });
 
     if (jobNameInput) {
       jobNameInput.required = isBusiness;
@@ -113,23 +116,22 @@ function setupSubmitterConditionalFields({
 }
 
 setupSubmitterConditionalFields({
+  formId: "quoteForm",
   selectId: "quoteSubmitterType",
   homeownerSelector: ".homeowner-only",
   businessSelector: ".business-only",
-  fullNameId: "quoteFullName",
   jobNameId: "quoteJobName",
   companyNameId: "quoteCompanyName",
 });
 
 setupSubmitterConditionalFields({
+  formId: "serviceRequestForm",
   selectId: "serviceSubmitterType",
   homeownerSelector: ".service-homeowner-only",
   businessSelector: ".service-business-only",
-  fullNameId: "serviceFullName",
   jobNameId: "serviceJobName",
   companyNameId: "serviceCompanyName",
 });
-
 const heroSlides = document.querySelectorAll(".hero-slide"),
   heroDots = document.querySelectorAll(".carousel-dot");
 let heroIndex = 0;
