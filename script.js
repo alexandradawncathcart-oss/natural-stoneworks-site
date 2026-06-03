@@ -12,7 +12,11 @@ async function submitWebsiteForm(form, endpoint, successMessage) {
 
   successMessage.classList.add("show");
   form.reset();
-  form.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  successMessage.scrollIntoView({
+    behavior: "smooth",
+    block: "center",
+  });
 }
 
 /* Intake / Quote Form */
@@ -159,25 +163,24 @@ const featuredReviewName = document.getElementById("featuredReviewName");
 
 const featuredReviews = [
   {
-    quote: "“Beautiful work and a very smooth installation process.”",
-    name: "Lancaster homeowner",
+    quote: `“Everyone at Natural Stoneworks was great to work with, and we are absolutely thrilled with the results! We had a unique vision for our house, and they helped locate a specific type of stone, they were patient with us as we weighed our options, and they communicated well regarding the process, the schedule, costs, etc. The template and install was done on schedule, and the installers were very professional and careful.”`,
+    name: "J Thatcher",
   },
   {
-    quote: "“Clear communication from quote through install.”",
-    name: "York renovation client",
+    quote: `“Love, love 💕 the new Quartz countertops, that natural stonework put in and the subway tile backsplash!! My white kitchen is so cheerful and looks brighter and bigger!! The Whole process with them was seamless!!”`,
+    name: "Dawn Hubler",
   },
   {
-    quote: "“Reliable team, clean work, and great finished product.”",
-    name: "Builder partner",
+    quote: `“We recently had our 20 year old kitchen updated. The Team at Natural Stoneworks did our countertops and backsplash! We couldn’t be happier with the end result. The entire process was flawless.”`,
+    name: "Chrissy Krackow",
   },
   {
-    quote:
-      "“They helped us choose the right stone and made the whole process easy.”",
-    name: "Kitchen remodel client",
+    quote: `“As the saying goes, “a picture is worth a thousand words!” The Natural Stoneworks team hit it out of the park. Our experience from day one was outstanding.”`,
+    name: "Delbert Turman",
   },
   {
-    quote: "“Professional, responsive, and the countertops look incredible.”",
-    name: "Central PA homeowner",
+    quote: `“Excellent craftsmanship and first rate customer service. The selection at the showroom is vast, and we were able to find exactly what we were looking for.”`,
+    name: "Scott Frye",
   },
 ];
 
