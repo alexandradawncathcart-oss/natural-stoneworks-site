@@ -128,10 +128,10 @@ app.post("/api/intake", upload.any(), async (req, res) => {
 
     const itemName =
       body.submittingAs === "Homeowner"
-        ? `${body.fullName || "New Lead"} -- ${
+        ? `${body.fullName || "New Lead"} — ${
             body.projectAddress || "Project Address Missing"
           }`
-        : `${body.companyName || "Company Name Missing"} -- ${
+        : `${body.companyName || "Company Name Missing"} — ${
             body.jobName || "Job Name Missing"
           }`;
 
@@ -211,10 +211,10 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
 
     const itemName =
       body.customerType === "Homeowner"
-        ? `${body.fullName || "Service Request"} -- ${
+        ? `${body.fullName || "Service Request"} — ${
             body.serviceAddress || "Service Address Missing"
           }`
-        : `${body.companyName || "Company Name Missing"} -- ${
+        : `${body.companyName || "Company Name Missing"} — ${
             body.jobName || "Job Name Missing"
           }`;
 
