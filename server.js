@@ -195,8 +195,22 @@ app.post("/api/intake", upload.any(), async (req, res) => {
       itemName,
       columnValues,
     });
+    
+    const itemId = result.data.create_item.id;
+    
+    for (const file of req.files || []) {
+      await uploadFileToMonday({
+        itemId,
+        columnId: "file_mm3c33qs",
+        file,
+      });
+    }
+    
+    res.json({
+      success: true,
+      mondayItemId: itemId,
+    });
 
-    res.json({ success: true, mondayItemId: result.data.create_item.id });
   } catch (error) {
     console.error(error);
     res.status(500).json({ success: false, error: "Intake submission failed" });
@@ -257,8 +271,22 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
       itemName,
       columnValues,
     });
+    
+    const itemId = result.data.create_item.id;
+    
+    for (const file of req.files || []) {
+      await uploadFileToMonday({
+        itemId,
+        columnId: "file_mm3cypmr",
+        file,
+      });
+    }
+    
+    res.json({
+      success: true,
+      mondayItemId: itemId,
+    });
 
-    res.json({ success: true, mondayItemId: result.data.create_item.id });
   } catch (error) {
     console.error(error);
     res.status(500).json({
