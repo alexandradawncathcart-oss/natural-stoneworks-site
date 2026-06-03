@@ -163,6 +163,10 @@ const featuredReviewName = document.getElementById("featuredReviewName");
 
 const featuredReviews = [
   {
+    quote: `“Our experience from beginning to end was great!!! Tiffany provided excellent guidance, and her pleasing personality made our experience enjoyable. Harold's and Rick's knowledge and skill in their trades made the countertop and tile installations seamless. We love our new kitchen and look forward to working with this team for future projects.”`,
+    name: "Debra Long",
+  },
+  {
     quote: `“Everyone at Natural Stoneworks was great to work with, and we are absolutely thrilled with the results! We had a unique vision for our house, and they helped locate a specific type of stone, they were patient with us as we weighed our options, and they communicated well regarding the process, the schedule, costs, etc. The template and install was done on schedule, and the installers were very professional and careful.”`,
     name: "J Thatcher",
   },
