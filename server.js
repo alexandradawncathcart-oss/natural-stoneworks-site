@@ -207,8 +207,6 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
 
     const geocodedServiceAddress = await geocodeAddress(body.serviceAddress);
 
-    console.log("GEOCODED SERVICE ADDRESS:", geocodedServiceAddress);
-
     const itemName =
       body.customerType === "Homeowner"
         ? `${body.fullName || "Service Request"} — ${
