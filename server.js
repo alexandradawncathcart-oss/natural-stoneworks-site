@@ -126,9 +126,14 @@ app.post("/api/intake", upload.any(), async (req, res) => {
     console.log("INTAKE ROUTE HIT");
     console.log("FORM BODY:", body);
 
-    const itemName = `${body.fullName || "New Lead"} - ${
-      body.projectAddress || "Website Intake"
-    }`;
+    const itemName =
+      body.submittingAs === "Homeowner"
+        ? `${body.fullName || "New Lead"} -- ${
+            body.projectAddress || "Project Address Missing"
+          }`
+        : `${body.companyName || "Company Name Missing"} -- ${
+            body.jobName || "Job Name Missing"
+          }`;
 
     const geocodedProjectAddress = await geocodeAddress(body.projectAddress);
 
@@ -204,9 +209,14 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
 
     console.log("GEOCODED SERVICE ADDRESS:", geocodedServiceAddress);
 
-    const itemName = `${body.fullName || "Service Request"} - ${
-      body.serviceAddress || "Website Service Request"
-    }`;
+    const itemName =
+      body.customerType === "Homeowner"
+        ? `${body.fullName || "Service Request"} -- ${
+            body.serviceAddress || "Service Address Missing"
+          }`
+        : `${body.companyName || "Company Name Missing"} -- ${
+            body.jobName || "Job Name Missing"
+          }`;
 
     const columnValues = {
       dropdown_mm3cxsbq: { labels: [body.customerType] },

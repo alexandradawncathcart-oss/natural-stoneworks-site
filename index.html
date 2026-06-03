@@ -383,34 +383,39 @@
               <div class="form-grid">
                 <label>
                   Submitting As *
-                  <select name="submittingAs" required>
+                  <select name="submittingAs" id="quoteSubmitterType" required>
                     <option value="">Select one</option>
-                    <option>Homeowner</option>
-                    <option>Contractor</option>
-                    <option>Designer</option>
+                    <option value="Homeowner">Homeowner</option>
+                    <option value="Contractor">Contractor</option>
+                    <option value="Designer">Designer</option>
                   </select>
                 </label>
-
-                <label>
+                
+                <label class="homeowner-only">
                   Full Name *
-                  <input name="fullName" required />
+                  <input name="fullName" id="quoteFullName" />
                 </label>
-
-                <label>
-                  Company Name
-                  <input name="companyName" placeholder="If applicable" />
+                
+                <label class="business-only" style="display: none">
+                  Job Name *
+                  <input name="jobName" id="quoteJobName" />
                 </label>
-
+                
+                <label class="business-only" style="display: none">
+                  Company Name *
+                  <input name="companyName" id="quoteCompanyName" />
+                </label>
+                
                 <label>
                   Phone Number *
                   <input name="phone" type="tel" required />
                 </label>
-
+                
                 <label>
                   Email Address *
                   <input name="email" type="email" required />
                 </label>
-
+                
                 <label>
                   Preferred Contact
                   <select name="preferredContact">
@@ -419,7 +424,7 @@
                     <option>Email</option>
                     <option>Text</option>
                   </select>
-                </label>
+                </label>              
               </div>
             </div>
           </details>

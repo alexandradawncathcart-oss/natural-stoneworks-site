@@ -61,27 +61,75 @@ const customerTypeSelect = document.querySelector(
   'select[name="customerType"]'
 );
 
-const jobNameField = document.getElementById("jobNameField");
-const jobNameInput = document.getElementById("jobNameInput");
+function setupSubmitterConditionalFields({
+  selectId,
+  homeownerSelector,
+  businessSelector,
+  fullNameId,
+  jobNameId,
+  companyNameId,
+}) {
+  const select = document.getElementById(selectId);
+  if (!select) return;
 
-if (customerTypeSelect && jobNameField && jobNameInput) {
-  function toggleJobNameField() {
-    const value = customerTypeSelect.value;
+  const homeownerFields = document.querySelectorAll(homeownerSelector);
+  const businessFields = document.querySelectorAll(businessSelector);
 
-    if (value === "Builder" || value === "Designer" || value === "Contractor") {
-      jobNameField.style.display = "block";
-      jobNameInput.required = true;
-    } else {
-      jobNameField.style.display = "none";
-      jobNameInput.required = false;
-      jobNameInput.value = "";
+  const fullNameInput = document.getElementById(fullNameId);
+  const jobNameInput = document.getElementById(jobNameId);
+  const companyNameInput = document.getElementById(companyNameId);
+
+  function updateFields() {
+    const isHomeowner = select.value === "Homeowner";
+    const isBusiness =
+      select.value === "Contractor" || select.value === "Designer";
+
+    homeownerFields.forEach((field) => {
+      field.style.display = isHomeowner ? "block" : "none";
+    });
+
+    businessFields.forEach((field) => {
+      field.style.display = isBusiness ? "block" : "none";
+    });
+
+    if (fullNameInput) {
+      fullNameInput.required = isHomeowner;
+      if (!isHomeowner) fullNameInput.value = "";
+    }
+
+    if (jobNameInput) {
+      jobNameInput.required = isBusiness;
+      if (!isBusiness) jobNameInput.value = "";
+    }
+
+    if (companyNameInput) {
+      companyNameInput.required = isBusiness;
+      if (!isBusiness) companyNameInput.value = "";
     }
   }
 
-  customerTypeSelect.addEventListener("change", toggleJobNameField);
-
-  toggleJobNameField();
+  select.addEventListener("change", updateFields);
+  updateFields();
 }
+
+setupSubmitterConditionalFields({
+  selectId: "quoteSubmitterType",
+  homeownerSelector: ".homeowner-only",
+  businessSelector: ".business-only",
+  fullNameId: "quoteFullName",
+  jobNameId: "quoteJobName",
+  companyNameId: "quoteCompanyName",
+});
+
+setupSubmitterConditionalFields({
+  selectId: "serviceSubmitterType",
+  homeownerSelector: ".service-homeowner-only",
+  businessSelector: ".service-business-only",
+  fullNameId: "serviceFullName",
+  jobNameId: "serviceJobName",
+  companyNameId: "serviceCompanyName",
+});
+
 const heroSlides = document.querySelectorAll(".hero-slide"),
   heroDots = document.querySelectorAll(".carousel-dot");
 let heroIndex = 0;

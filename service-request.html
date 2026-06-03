@@ -99,24 +99,38 @@
           <div class="form-grid">
             <label>
               I am a... *
-              <select name="customerType" required>
+              <select name="customerType" id="serviceSubmitterType" required>
                 <option value="">Select one</option>
                 <option value="Homeowner">Homeowner</option>
                 <option value="Contractor">Contractor</option>
                 <option value="Designer">Designer</option>
               </select>
             </label>
-            <label id="jobNameField" style="display: none">
-              Job Name *
-              <input name="jobName" id="jobNameInput" />
+            
+            <label class="service-homeowner-only">
+              Full Name *
+              <input name="fullName" id="serviceFullName" />
             </label>
-            <label>Full Name *<input name="fullName" required /></label>
-            <label
-              >Phone Number *<input name="phone" type="tel" required
-            /></label>
-            <label
-              >Email Address *<input name="email" type="email" required
-            /></label>
+            
+            <label class="service-business-only" style="display: none">
+              Job Name *
+              <input name="jobName" id="serviceJobName" />
+            </label>
+            
+            <label class="service-business-only" style="display: none">
+              Company Name *
+              <input name="companyName" id="serviceCompanyName" />
+            </label>
+            
+            <label>
+              Phone Number *
+              <input name="phone" type="tel" required />
+            </label>
+            
+            <label>
+              Email Address *
+              <input name="email" type="email" required />
+            </label>
             <label class=>
               Service Address *
               <input
