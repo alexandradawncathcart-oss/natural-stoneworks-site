@@ -137,14 +137,13 @@ app.post("/api/intake", upload.any(), async (req, res) => {
     console.log("FORM BODY:", body);
 
     const itemName =
-      body.customerType === "Homeowner"
-        ? `${contactName || "Service Request"} — ${
-            body.serviceAddress || "Service Address Missing"
-          }`
-        : `${body.companyName || "Company Name Missing"} — ${
-            body.jobName || "Job Name Missing"
-          }`;
-
+    body.submittingAs === "Homeowner"
+      ? `${contactName || "New Lead"} — ${
+          body.projectAddress || "Project Address Missing"
+        }`
+      : `${body.companyName || "Company Name Missing"} — ${
+          body.jobName || "Job Name Missing"
+        }`;
     const geocodedProjectAddress = await geocodeAddress(body.projectAddress);
 
     console.log("GEOCODED ADDRESS:", geocodedProjectAddress);
