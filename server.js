@@ -55,6 +55,14 @@ async function createMondayItem({ boardId, groupId, itemName, columnValues }) {
   });
 }
 
+function getSingleValue(value) {
+  if (Array.isArray(value)) {
+    return value.find((v) => v && v.trim()) || "";
+  }
+
+  return value || "";
+}
+
 async function uploadFileToMonday({ itemId, columnId, file }) {
   const query = `
     mutation AddFile($file: File!) {
@@ -67,14 +75,6 @@ async function uploadFileToMonday({ itemId, columnId, file }) {
       }
     }
   `;
-
-  function getSingleValue(value) {
-    if (Array.isArray(value)) {
-      return value.find((v) => v && v.trim()) || "";
-    }
-
-    return value || "";
-  }
 
   const formData = new FormData();
   formData.append("query", query);
@@ -215,16 +215,18 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
 
     const body = req.body;
 
+    const contactName = getSingleValue(body.fullName);
+
     const geocodedServiceAddress = await geocodeAddress(body.serviceAddress);
 
     const itemName =
-      body.customerType === "Homeowner"
-        ? `${body.fullName || "Service Request"} — ${
-            body.serviceAddress || "Service Address Missing"
-          }`
-        : `${body.companyName || "Company Name Missing"} — ${
-            body.jobName || "Job Name Missing"
-          }`;
+    body.submittingAs === "Homeowner"
+      ? `${body.fullName || "New Lead"} — ${
+          body.projectAddress || "Project Address Missing"
+        }`
+      : `${body.companyName || "Company Name Missing"} — ${
+          body.jobName || "Job Name Missing"
+        }`;
 
     const columnValues = {
       dropdown_mm3cxsbq: { labels: [body.customerType] },
