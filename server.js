@@ -233,9 +233,9 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
     const geocodedServiceAddress = await geocodeAddress(body.serviceAddress);
 
     const itemName =
-    body.submittingAs === "Homeowner"
-      ? `${body.fullName || "New Lead"} — ${
-          body.projectAddress || "Project Address Missing"
+    body.customerType === "Homeowner"
+      ? `${contactName || "Service Request"} — ${
+          body.serviceAddress || "Service Address Missing"
         }`
       : `${body.companyName || "Company Name Missing"} — ${
           body.jobName || "Job Name Missing"
