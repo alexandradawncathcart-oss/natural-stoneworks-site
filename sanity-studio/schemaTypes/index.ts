@@ -6,6 +6,7 @@ import serviceArea from './serviceArea'
 import download from './download'
 import process from './process'
 import about from './about'
+import serviceRequest from './serviceRequest'
 
 export const schemaTypes = [
   siteSettings,
@@ -16,4 +17,5 @@ export const schemaTypes = [
   about,
   serviceArea,
   download,
+  serviceRequest,
 ]
