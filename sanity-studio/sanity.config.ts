@@ -12,15 +12,14 @@ export default defineConfig({
   projectId: 'o8atq5pg',
   dataset: 'production',
 
-  plugins: [structureTool(), visionTool()],
-
-  schema: {
-    types: schemaTypes,
-  },
   plugins: [
     structureTool({
       structure,
     }),
     visionTool(),
   ],
+
+  schema: {
+    types: schemaTypes,
+  },
 })
