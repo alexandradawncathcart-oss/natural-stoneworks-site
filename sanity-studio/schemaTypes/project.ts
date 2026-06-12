@@ -14,7 +14,7 @@ const cropPositionOptions = [
 
 export default defineType({
   name: 'project',
-  title: 'Portfolio Projects',
+  title: 'Our Work',
   type: 'document',
   fields: [
     defineField({name: 'title', title: 'Project Title', type: 'string'}),

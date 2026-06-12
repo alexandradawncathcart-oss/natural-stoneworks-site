@@ -2,7 +2,7 @@ import {defineField, defineType} from 'sanity'
 
 export default defineType({
   name: 'download',
-  title: 'Downloads / Care Sheets',
+  title: 'Care Sheets',
   type: 'document',
   fields: [
     defineField({name: 'title', title: 'Title', type: 'string'}),
