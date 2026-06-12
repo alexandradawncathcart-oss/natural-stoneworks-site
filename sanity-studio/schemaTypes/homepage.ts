@@ -12,114 +12,134 @@ const cropPositionOptions = [
   {title: 'Bottom Right', value: 'bottom right'},
 ]
 
+const imageFields = [
+  defineField({name: 'image', title: 'Image', type: 'image'}),
+  defineField({name: 'altText', title: 'Alt Text', type: 'string'}),
+  defineField({
+    name: 'cropPosition',
+    title: 'Image Crop Position',
+    type: 'string',
+    options: {list: cropPositionOptions},
+    initialValue: 'center',
+  }),
+]
+
+const reviewFields = [
+  defineField({name: 'stars', title: 'Star Rating', type: 'number', initialValue: 5}),
+  defineField({name: 'customerName', title: 'Customer Name', type: 'string'}),
+  defineField({name: 'reviewText', title: 'Review Text', type: 'text'}),
+]
+
+const trustFields = [
+  defineField({name: 'headline', title: 'Headline', type: 'string'}),
+  defineField({name: 'subtext', title: 'Supporting Text', type: 'string'}),
+]
+
 export default defineType({
   name: 'homepage',
   title: 'Homepage',
   type: 'document',
   fields: [
-    defineField({name: 'heroEyebrow', title: 'Hero Eyebrow', type: 'string'}),
-    defineField({name: 'heroHeadline', title: 'Hero Headline', type: 'string'}),
-    defineField({name: 'heroText', title: 'Hero Text', type: 'text'}),
-
     defineField({
-      name: 'heroImages',
-      title: 'Hero Carousel Images',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            defineField({name: 'image', title: 'Image', type: 'image'}),
-            defineField({name: 'altText', title: 'Alt Text', type: 'string'}),
-            defineField({
-              name: 'cropPosition',
-              title: 'Crop Position',
-              type: 'string',
-              options: {list: cropPositionOptions},
-              initialValue: 'center',
-            }),
-          ],
-        },
+      name: 'heroSection',
+      title: 'Hero Section',
+      type: 'object',
+      options: {collapsible: true, collapsed: false},
+      fields: [
+        defineField({name: 'eyebrow', title: 'Hero Eyebrow', type: 'string'}),
+        defineField({name: 'headline', title: 'Hero Headline', type: 'string'}),
+        defineField({name: 'text', title: 'Hero Text', type: 'text'}),
+        defineField({name: 'image1', title: 'Hero Carousel Image 1', type: 'object', fields: imageFields}),
+        defineField({name: 'image2', title: 'Hero Carousel Image 2', type: 'object', fields: imageFields}),
+        defineField({name: 'image3', title: 'Hero Carousel Image 3', type: 'object', fields: imageFields}),
       ],
-      validation: (Rule) => Rule.max(3),
     }),
 
     defineField({
       name: 'trustStrip',
       title: 'Trust Strip',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            defineField({name: 'headline', title: 'Headline', type: 'string'}),
-            defineField({name: 'subtext', title: 'Subtext', type: 'string'}),
-          ],
-        },
+      type: 'object',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        defineField({name: 'item1', title: 'Trust Strip Item 1', type: 'object', fields: trustFields}),
+        defineField({name: 'item2', title: 'Trust Strip Item 2', type: 'object', fields: trustFields}),
+        defineField({name: 'item3', title: 'Trust Strip Item 3', type: 'object', fields: trustFields}),
       ],
-      validation: (Rule) => Rule.max(3),
     }),
-
-    defineField({name: 'quoteBandText', title: 'Quote Band Text', type: 'string'}),
-
-    defineField({name: 'featuredWorkEyebrow', title: 'Featured Work Eyebrow', type: 'string'}),
-    defineField({name: 'featuredWorkHeadline', title: 'Featured Work Headline', type: 'string'}),
-
-    defineField({name: 'reviewsEyebrow', title: 'Reviews Eyebrow', type: 'string'}),
-    defineField({name: 'reviewsHeadline', title: 'Reviews Headline', type: 'string'}),
-    defineField({name: 'googleReviewsUrl', title: 'Google Reviews URL', type: 'url'}),
 
     defineField({
-      name: 'reviews',
-      title: 'Homepage Reviews',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            defineField({name: 'reviewText', title: 'Review Text', type: 'text'}),
-            defineField({name: 'reviewerName', title: 'Reviewer Name', type: 'string'}),
-          ],
-        },
+      name: 'quoteBand',
+      title: 'Quote Band',
+      type: 'object',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        defineField({name: 'text', title: 'Quote Band Text', type: 'string'}),
       ],
-      validation: (Rule) => Rule.max(6),
     }),
-
-    defineField({name: 'processEyebrow', title: 'Process Eyebrow', type: 'string'}),
-    defineField({name: 'processHeadline', title: 'Process Headline', type: 'string'}),
 
     defineField({
-      name: 'processSteps',
-      title: 'Homepage Process Steps',
-      type: 'array',
-      of: [
-        {
-          type: 'object',
-          fields: [
-            defineField({name: 'stepNumber', title: 'Step Number', type: 'string'}),
-            defineField({name: 'title', title: 'Title', type: 'string'}),
-            defineField({name: 'subtext', title: 'Subtext', type: 'string'}),
-          ],
-        },
+      name: 'featuredWorkSection',
+      title: 'Featured Work Section',
+      type: 'object',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        defineField({name: 'eyebrow', title: 'Featured Work Eyebrow', type: 'string'}),
+        defineField({name: 'headline', title: 'Featured Work Headline', type: 'string'}),
       ],
-      validation: (Rule) => Rule.max(4),
     }),
-
-    defineField({name: 'quoteEyebrow', title: 'Quote Section Eyebrow', type: 'string'}),
-    defineField({name: 'quoteHeadline', title: 'Quote Section Headline', type: 'string'}),
-    defineField({name: 'quoteText', title: 'Quote Section Text', type: 'text'}),
-    defineField({name: 'nextStepsTitle', title: 'Next Steps Title', type: 'string'}),
 
     defineField({
-      name: 'nextSteps',
-      title: 'Next Steps',
-      type: 'array',
-      of: [{type: 'string'}],
+      name: 'reviewsSection',
+      title: 'Reviews Section',
+      type: 'object',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        defineField({name: 'eyebrow', title: 'Reviews Eyebrow', type: 'string'}),
+        defineField({name: 'headline', title: 'Reviews Headline', type: 'string'}),
+        defineField({name: 'googleReviewsUrl', title: 'Google Reviews URL', type: 'url'}),
+        defineField({name: 'review1', title: 'Review 1', type: 'object', fields: reviewFields}),
+        defineField({name: 'review2', title: 'Review 2', type: 'object', fields: reviewFields}),
+        defineField({name: 'review3', title: 'Review 3', type: 'object', fields: reviewFields}),
+        defineField({name: 'review4', title: 'Review 4', type: 'object', fields: reviewFields}),
+        defineField({name: 'review5', title: 'Review 5', type: 'object', fields: reviewFields}),
+        defineField({name: 'review6', title: 'Review 6', type: 'object', fields: reviewFields}),
+      ],
     }),
 
-    defineField({name: 'instagramEyebrow', title: 'Instagram Eyebrow', type: 'string'}),
-    defineField({name: 'instagramHeadline', title: 'Instagram Headline', type: 'string'}),
-    defineField({name: 'instagramButtonText', title: 'Instagram Button Text', type: 'string'}),
-    defineField({name: 'instagramUrl', title: 'Instagram URL', type: 'url'}),
+    defineField({
+      name: 'processPreviewSection',
+      title: 'Process Preview Section',
+      type: 'object',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        defineField({name: 'eyebrow', title: 'Process Eyebrow', type: 'string'}),
+        defineField({name: 'headline', title: 'Process Headline', type: 'string'}),
+      ],
+    }),
+
+    defineField({
+      name: 'quoteRequestSection',
+      title: 'Quote Request Section',
+      type: 'object',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        defineField({name: 'eyebrow', title: 'Quote Section Eyebrow', type: 'string'}),
+        defineField({name: 'headline', title: 'Quote Section Headline', type: 'string'}),
+        defineField({name: 'text', title: 'Quote Section Text', type: 'text'}),
+      ],
+    }),
+
+    defineField({
+      name: 'instagramSection',
+      title: 'Instagram Section',
+      type: 'object',
+      options: {collapsible: true, collapsed: true},
+      fields: [
+        defineField({name: 'eyebrow', title: 'Instagram Eyebrow', type: 'string'}),
+        defineField({name: 'headline', title: 'Instagram Headline', type: 'string'}),
+        defineField({name: 'buttonText', title: 'Instagram Button Text', type: 'string'}),
+        defineField({name: 'url', title: 'Instagram URL', type: 'url'}),
+      ],
+    }),
   ],
 })
