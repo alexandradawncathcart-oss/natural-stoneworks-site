@@ -2,12 +2,25 @@ require("dotenv").config();
 
 const express = require("express");
 const multer = require("multer");
+const sanityClient = require("./sanityClient");
+const { homepageQuery } = require("./sanityQueries");
+const { renderHomepage } = require("./render/homepage");
 
 const app = express();
 const upload = multer();
 
 console.log("SERVER STARTED");
 console.log("TOKEN EXISTS:", !!process.env.MONDAY_API_TOKEN);
+
+app.get("/", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(homepageQuery);
+    res.send(renderHomepage(data));
+  } catch (error) {
+    console.error("Homepage render failed:", error);
+    res.sendFile(__dirname + "/index.html");
+  }
+});
 
 app.use(express.static("."));
 
@@ -292,6 +305,19 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
     res.status(500).json({
       success: false,
       error: "Service request submission failed",
+    });
+  }
+});
+
+app.get("/api/homepage", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(homepageQuery);
+    res.json(data);
+  } catch (error) {
+    console.error("Sanity homepage fetch failed:", error);
+    res.status(500).json({
+      success: false,
+      error: "Sanity homepage fetch failed",
     });
   }
 });
