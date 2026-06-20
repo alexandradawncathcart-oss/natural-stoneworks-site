@@ -73,21 +73,24 @@ function renderAbout(data = {}) {
         </div>
       </section>
 
-      <section class="section soft">
-        <div class="split-feature">
+      <section class="about-showroom">
+        <div
+          class="about-showroom-image"
           ${
             showroomImage
-              ? `<img src="${escapeHtml(showroomImage)}" alt="${escapeHtml(showroom.showroomImage?.altText || "Natural Stoneworks showroom")}" />`
+              ? `style="background-image: url('${escapeHtml(showroomImage)}');"`
               : ""
           }
-          <div>
-            <p class="eyebrow">${escapeHtml(showroom.eyebrow || "Showroom")}</p>
-            <h2>${escapeHtml(showroom.headline || "")}</h2>
-            <p>${escapeHtml(showroom.description || "")}</p>
-            <div class="button-row">
-              <a href="${escapeHtml(showroom.primaryButtonLink || "index.html#quote")}" class="primary-btn">${escapeHtml(showroom.primaryButtonText || "Start Your Project")}</a>
-              <a href="${escapeHtml(showroom.secondaryButtonLink || "materials.html")}" class="secondary-btn">${escapeHtml(showroom.secondaryButtonText || "Explore Materials")}</a>
-            </div>
+          role="img"
+          aria-label="${escapeHtml(showroom.showroomImage?.altText || "Natural Stoneworks showroom")}"
+        ></div>
+        <div class="about-showroom-copy">
+          <p class="eyebrow">${escapeHtml(showroom.eyebrow || "Showroom")}</p>
+          <h2>${escapeHtml(showroom.headline || "")}</h2>
+          <p>${escapeHtml(showroom.description || "")}</p>
+          <div class="button-row">
+            <a href="${escapeHtml(showroom.primaryButtonLink || "index.html#quote")}" class="primary-btn">${escapeHtml(showroom.primaryButtonText || "Start Your Project")}</a>
+            <a href="${escapeHtml(showroom.secondaryButtonLink || "materials.html")}" class="secondary-btn">${escapeHtml(showroom.secondaryButtonText || "Explore Materials")}</a>
           </div>
         </div>
       </section>

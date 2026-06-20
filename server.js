@@ -3,9 +3,14 @@ require("dotenv").config();
 const express = require("express");
 const multer = require("multer");
 const sanityClient = require("./sanityClient");
-const { homepageQuery, aboutQuery } = require("./sanityQueries");
+const { homepageQuery, aboutQuery, materialsQuery, processQuery, workQuery, serviceAreaQuery, careSheetsQuery } = require("./sanityQueries");
 const { renderHomepage } = require("./render/homepage");
 const { renderAbout } = require("./render/about");
+const { renderMaterials } = require("./render/materials");
+const { renderProcess } = require("./render/process");
+const { renderWork } = require("./render/work");
+const { renderServiceArea } = require("./render/serviceArea");
+const { renderCareSheets } = require("./render/careSheets");
 
 const app = express();
 const upload = multer();
@@ -30,6 +35,56 @@ app.get("/about.html", async (req, res) => {
   } catch (error) {
     console.error("About render failed:", error);
     res.sendFile(__dirname + "/about.html");
+  }
+});
+
+app.get("/materials.html", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(materialsQuery);
+    res.send(renderMaterials(data));
+  } catch (error) {
+    console.error("Materials render failed:", error);
+    res.sendFile(__dirname + "/materials.html");
+  }
+});
+
+app.get("/process.html", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(processQuery);
+    res.send(renderProcess(data));
+  } catch (error) {
+    console.error("Process render failed:", error);
+    res.sendFile(__dirname + "/process.html");
+  }
+});
+
+app.get("/work.html", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(workQuery);
+    res.send(renderWork(data));
+  } catch (error) {
+    console.error("Work render failed:", error);
+    res.sendFile(__dirname + "/work.html");
+  }
+});
+
+app.get("/service-area.html", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(serviceAreaQuery);
+    res.send(renderServiceArea(data));
+  } catch (error) {
+    console.error("Service Area render failed:", error);
+    res.sendFile(__dirname + "/service-area.html");
+  }
+});
+
+app.get("/care-sheets.html", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(careSheetsQuery);
+    res.send(renderCareSheets(data));
+  } catch (error) {
+    console.error("Care Sheets render failed:", error);
+    res.sendFile(__dirname + "/care-sheets.html");
   }
 });
 
