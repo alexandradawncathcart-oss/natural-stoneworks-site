@@ -3,8 +3,9 @@ require("dotenv").config();
 const express = require("express");
 const multer = require("multer");
 const sanityClient = require("./sanityClient");
-const { homepageQuery } = require("./sanityQueries");
+const { homepageQuery, aboutQuery } = require("./sanityQueries");
 const { renderHomepage } = require("./render/homepage");
+const { renderAbout } = require("./render/about");
 
 const app = express();
 const upload = multer();
@@ -19,6 +20,16 @@ app.get("/", async (req, res) => {
   } catch (error) {
     console.error("Homepage render failed:", error);
     res.sendFile(__dirname + "/index.html");
+  }
+});
+
+app.get("/about.html", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(aboutQuery);
+    res.send(renderAbout(data));
+  } catch (error) {
+    console.error("About render failed:", error);
+    res.sendFile(__dirname + "/about.html");
   }
 });
 
