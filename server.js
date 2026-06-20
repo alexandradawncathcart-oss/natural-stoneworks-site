@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const multer = require("multer");
+const path = require("path");
 const sanityClient = require("./sanityClient");
 const {
   homepageQuery,
@@ -118,7 +119,7 @@ app.get("/service-request.html", async (req, res) => {
   }
 });
 
-app.use(express.static("."));
+app.use(express.static(path.join(__dirname)));
 
 const MONDAY_API_URL = "https://api.monday.com/v2";
 
@@ -209,7 +210,7 @@ async function uploadFileToMonday({ itemId, columnId, file }) {
   return data;
 }
 
-app.use(express.static("."));
+app.use(express.static(path.join(__dirname)));
 
 async function geocodeAddress(address) {
   if (!address) return null;
