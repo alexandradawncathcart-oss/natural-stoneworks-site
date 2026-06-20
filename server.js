@@ -3,7 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const multer = require("multer");
 const sanityClient = require("./sanityClient");
-const { homepageQuery, aboutQuery, materialsQuery, processQuery, workQuery, serviceAreaQuery, careSheetsQuery } = require("./sanityQueries");
+const { homepageQuery, aboutQuery, materialsQuery, processQuery, workQuery, serviceAreaQuery, careSheetsQuery, serviceRequestQuery } = require("./sanityQueries");
 const { renderHomepage } = require("./render/homepage");
 const { renderAbout } = require("./render/about");
 const { renderMaterials } = require("./render/materials");
@@ -11,6 +11,7 @@ const { renderProcess } = require("./render/process");
 const { renderWork } = require("./render/work");
 const { renderServiceArea } = require("./render/serviceArea");
 const { renderCareSheets } = require("./render/careSheets");
+const { renderServiceRequest } = require("./render/serviceRequest");
 
 const app = express();
 const upload = multer();
@@ -85,6 +86,16 @@ app.get("/care-sheets.html", async (req, res) => {
   } catch (error) {
     console.error("Care Sheets render failed:", error);
     res.sendFile(__dirname + "/care-sheets.html");
+  }
+});
+
+app.get("/service-request.html", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(serviceRequestQuery);
+    res.send(renderServiceRequest(data));
+  } catch (error) {
+    console.error("Service Request render failed:", error);
+    res.sendFile(__dirname + "/service-request.html");
   }
 });
 

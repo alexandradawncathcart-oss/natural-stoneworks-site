@@ -204,6 +204,32 @@ const careSheetsQuery = `
 }
 `;
 
+
+const serviceRequestQuery = `
+{
+  "siteSettings": *[_type == "siteSettings"][0]{
+    branding{
+      headerLogo{altText, "url": image.asset->url},
+      footerLogo{altText, "url": image.asset->url}
+    },
+    businessInformation,
+    socialMedia,
+    interiorPageHero{
+      altText,
+      "url": backgroundImage.asset->url
+    }
+  },
+  "serviceRequest": *[_type == "serviceRequest"][0]{
+    heroSection,
+    importantNoticeSection{
+      ...,
+      "poulticePdfUrl": poulticePdf.asset->url
+    },
+    formContent
+  }
+}
+`;
+
 module.exports = {
   homepageQuery,
   aboutQuery,
@@ -212,4 +238,5 @@ module.exports = {
   workQuery,
   serviceAreaQuery,
   careSheetsQuery,
+  serviceRequestQuery,
 };
