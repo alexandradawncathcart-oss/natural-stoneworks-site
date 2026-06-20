@@ -3,7 +3,16 @@ require("dotenv").config();
 const express = require("express");
 const multer = require("multer");
 const sanityClient = require("./sanityClient");
-const { homepageQuery, aboutQuery, materialsQuery, processQuery, workQuery, serviceAreaQuery, careSheetsQuery, serviceRequestQuery } = require("./sanityQueries");
+const {
+  homepageQuery,
+  aboutQuery,
+  materialsQuery,
+  processQuery,
+  workQuery,
+  serviceAreaQuery,
+  careSheetsQuery,
+  serviceRequestQuery,
+} = require("./sanityQueries");
 const { renderHomepage } = require("./render/homepage");
 const { renderAbout } = require("./render/about");
 const { renderMaterials } = require("./render/materials");
@@ -20,6 +29,16 @@ console.log("SERVER STARTED");
 console.log("TOKEN EXISTS:", !!process.env.MONDAY_API_TOKEN);
 
 app.get("/", async (req, res) => {
+  try {
+    const data = await sanityClient.fetch(homepageQuery);
+    res.send(renderHomepage(data));
+  } catch (error) {
+    console.error("Homepage render failed:", error);
+    res.sendFile(__dirname + "/index.html");
+  }
+});
+
+app.get("/index.html", async (req, res) => {
   try {
     const data = await sanityClient.fetch(homepageQuery);
     res.send(renderHomepage(data));
@@ -227,13 +246,13 @@ app.post("/api/intake", upload.any(), async (req, res) => {
     console.log("FORM BODY:", body);
 
     const itemName =
-    body.submittingAs === "Homeowner"
-      ? `${contactName || "New Lead"} — ${
-          body.projectAddress || "Project Address Missing"
-        }`
-      : `${body.companyName || "Company Name Missing"} — ${
-          body.jobName || "Job Name Missing"
-        }`;
+      body.submittingAs === "Homeowner"
+        ? `${contactName || "New Lead"} — ${
+            body.projectAddress || "Project Address Missing"
+          }`
+        : `${body.companyName || "Company Name Missing"} — ${
+            body.jobName || "Job Name Missing"
+          }`;
     const geocodedProjectAddress = await geocodeAddress(body.projectAddress);
 
     console.log("GEOCODED ADDRESS:", geocodedProjectAddress);
@@ -285,9 +304,9 @@ app.post("/api/intake", upload.any(), async (req, res) => {
       itemName,
       columnValues,
     });
-    
+
     const itemId = result.data.create_item.id;
-    
+
     for (const file of req.files || []) {
       await uploadFileToMonday({
         itemId,
@@ -295,12 +314,11 @@ app.post("/api/intake", upload.any(), async (req, res) => {
         file,
       });
     }
-    
+
     res.json({
       success: true,
       mondayItemId: itemId,
     });
-
   } catch (error) {
     console.error(error);
     res.status(500).json({ success: false, error: "Intake submission failed" });
@@ -323,13 +341,13 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
     const geocodedServiceAddress = await geocodeAddress(body.serviceAddress);
 
     const itemName =
-    body.customerType === "Homeowner"
-      ? `${contactName || "Service Request"} — ${
-          body.serviceAddress || "Service Address Missing"
-        }`
-      : `${body.companyName || "Company Name Missing"} — ${
-          body.jobName || "Job Name Missing"
-        }`;
+      body.customerType === "Homeowner"
+        ? `${contactName || "Service Request"} — ${
+            body.serviceAddress || "Service Address Missing"
+          }`
+        : `${body.companyName || "Company Name Missing"} — ${
+            body.jobName || "Job Name Missing"
+          }`;
 
     const columnValues = {
       dropdown_mm3cxsbq: { labels: [body.customerType] },
@@ -361,9 +379,9 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
       itemName,
       columnValues,
     });
-    
+
     const itemId = result.data.create_item.id;
-    
+
     for (const file of req.files || []) {
       await uploadFileToMonday({
         itemId,
@@ -371,12 +389,11 @@ app.post("/api/service-request", upload.any(), async (req, res) => {
         file,
       });
     }
-    
+
     res.json({
       success: true,
       mondayItemId: itemId,
     });
-
   } catch (error) {
     console.error(error);
     res.status(500).json({
