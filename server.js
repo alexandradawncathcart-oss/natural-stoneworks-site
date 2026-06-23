@@ -292,7 +292,7 @@ app.post("/api/intake", upload.any(), async (req, res) => {
       dropdown_mm3cb0aa: body.source ? { labels: [body.source] } : undefined,
       long_text_mm3qeyfs: body.additionalNotes || "",
       color_mm3c515n: { label: "New" },
-      color_mm3cm28a: { label: "Unrouted" },
+      color_mm3cm28a: { label: "New" },
     };
 
     Object.keys(columnValues).forEach((key) => {
